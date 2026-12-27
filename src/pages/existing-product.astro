@@ -10,12 +10,12 @@ import { available, links } from '../data';
 <Need
   id="existing"
   crumb="Unfinished apps"
-  tab="Finish your app or AI-made demo"
+  tab="Finish your Lovable, Bolt or AI-made app"
   title="I’ll take your app from demo to launch"
-  description={`You have a demo made with AI or an unfinished app. I look at what we can keep, then finish it with you. Free from ${available}.`}
+  description={`Your demo from Lovable, Bolt or another AI tool works only in parts? I look at what we can keep, then finish it with you. Free from ${available}.`}
   asksTitle="Before you send it to me"
   questions={[
-    ['An AI tool wrote it. Can you work with that?', 'Yes. AI agents write most of my own code too, so I’m used to checking what they make.'],
+    ['Can you work with a demo from Lovable or Bolt?', 'Yes, if you can give me the code. AI agents write most of my own code too, so I’m used to checking what they make. I haven’t finished a Lovable or Bolt app for a client yet, so we’d start with one small paid task.'],
     ['Will we need to start again?', 'I look for what we can keep. If a part needs to change, I’ll explain why, and we’ll decide together.'],
     ['What do you need from me?', 'A short tour. Show me what people can do now and what you want them to do next.'],
     ['Who owns the result?', 'You do. The code and all accounts are yours from day one.'],
@@ -24,7 +24,7 @@ import { available, links } from '../data';
   ask="Send a public link or some pictures. Please leave out passwords and private data."
 >
   <Fragment slot="summary">
-    <p>You have a demo you made with AI, or an app somebody started. It can be a web app or a phone app, live or half ready.</p>
+    <p>You have a demo you made with Lovable, Bolt, or another AI tool, or an app somebody started. It can be a web app or a phone app, live or half ready.</p>
     <p>It works in parts, and every change is slow. Show me, and I’ll tell you what we can keep and what I’d do first.</p>
     <First />
   </Fragment>
@@ -32,11 +32,12 @@ import { available, links } from '../data';
 
   <Part heading="First I use your app">
     <p>I go through it the way your customer would. Then I look at how the parts fit together.</p>
+    <p>Then I look at what happens when something goes wrong: the connection drops, somebody taps twice, a second person signs in and should see only their own data.</p>
     <p>You hear in plain words what works, what doesn’t, and what I’d do first. This look can be the first small paid task.</p>
   </Part>
 
   <Part heading="I’ve worked on code other people wrote">
-    <p>Today’s Tronergy runs on Open Mercato, a platform other people wrote. On top of it, I built a shop, billing, a Telegram bot, and a way to order through an AI assistant.</p>
+    <p>Today’s <a href="/tronergy/">Tronergy</a> runs on Open Mercato, a platform other people wrote. On top of it, I built a shop, billing, a Telegram bot, and a way to order through an AI assistant.</p>
     <p>The platform’s customer pages kept resetting every time someone opened another page. I found the cause and suggested a fix. The maintainer built it and released it.</p>
     <Go href={links.mercato}>Read my report on GitHub</Go>
   </Part>
