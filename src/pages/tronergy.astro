@@ -56,6 +56,13 @@ const answer = [
     <Shot slot="figure" first day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The dashboard shows transfers left and recent orders." altNight="The dashboard in dark mode, with transfers left and recent orders." caption="Tronergy dashboard, test account." sizes="94vw" />
   </Part>
 
+  <Part heading="It runs on Open Mercato, an open source platform">
+    <p>I wrote the first version by hand. Today’s version runs on Open Mercato, which brings customer accounts and permissions. Open source means anyone can read and use the code.</p>
+    <p>On top of it, I built the shop, the billing, the Telegram bot, and the connection for AI assistants.</p>
+    <p>I also found out why the platform’s customer pages kept resetting. In Next.js terms, the layout sat inside a catch-all route, so Next.js built it again on every page change. The maintainer built the fix.</p>
+    <Go href={links.mercato}>Read my report on GitHub</Go>
+  </Part>
+
   <Part heading="Billing in Tronergy that you can follow" flip>
     <p>I built the system that puts funds on hold, checks what the order used, and returns the rest to your balance.</p>
     <p>You can open an order to see each step. The price of an order changes during the day, and a public page shows it live.</p>
@@ -76,12 +83,5 @@ const answer = [
   <Part heading="Other software can use Tronergy too">
     <p>I built a way for companies to place orders from their own software. Each order carries its own ID. If the request comes twice, it returns the first order, and the customer pays once. I made code packages for TypeScript, Python, and PHP. Developers can try the tools right in the guides I wrote.</p>
     <Go href="https://docs.tronergy.io">Explore the guides</Go>
-  </Part>
-
-  <Part heading="What Tronergy runs on">
-    <p>I wrote the first version by hand. Today’s version runs on Open Mercato. This open source platform brings customer accounts and permissions. Open source means anyone can read and use the code.</p>
-    <p>On top of it, I built the shop, the billing, the Telegram bot, and the connection for AI assistants.</p>
-    <p>I also found out why the platform’s customer pages kept resetting. In Next.js terms, the layout sat inside a catch-all route, so Next.js built it again on every page change. The maintainer built the fix.</p>
-    <Go href={links.mercato}>Read my report on GitHub</Go>
   </Part>
 </Case>
