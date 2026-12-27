@@ -1,11 +1,12 @@
 ---
 import 'virtual:frames.css';
 import '../styles/grain.css';
+import '../styles/figures.css';
 /** A grain figure. The slot holds the sharp pictures it can turn into. */
-interface Props { form: string; label?: string; span?: number }
-const { form, label, span = 5 } = Astro.props;
+interface Props { form: string; /** Forms that follow the scroll, in their order. */ stops?: string; label?: string; span?: number; /** How wide the form is, if a narrow box should show all of it. */ wide?: number }
+const { form, stops, label, span = 5, wide } = Astro.props;
 ---
-<div class="grain" data-grain={form} data-span={span}>
+<div class="grain" data-grain={form} data-stops={stops} data-span={span} data-wide={wide}>
   <canvas aria-hidden="true"></canvas>
   <slot />
   {label && <p class="sr">{label}</p>}

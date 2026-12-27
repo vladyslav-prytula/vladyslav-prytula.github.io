@@ -4,10 +4,12 @@ attribute vec3 position;
 attribute vec4 aFrom;
 attribute vec4 aTo;
 attribute vec4 aSeed;
-// Kind 0 is the folded body, 1 is the sea, 2 is a stored shape, 3 is loose grains before they gather.
+// Kind 0 is the folded body, 1 is the sea, 2 is a stored shape, 3 is loose grains before they gather, 4 is the stream of agents.
 uniform float uFrom, uTo, uMix;
 uniform float uTime, uSize, uAspect, uFocal, uNight;
 uniform vec2 uPointer, uPush;
+// How fast the page scrolls. Grains stay behind, each a little differently.
+uniform float uWind;
 uniform vec3 uShift;
 uniform float uScale;
 uniform mat3 uTurn;
@@ -68,23 +70,44 @@ vec4 sea(){
   show*=step(aSeed.w,1.-smoothstep(-3.5,1.2,q.y)*.93);
   return vec4(q.x,w-1.15,q.y,show);
 }
+// Many lines of work flow through one gate and leave as one. The still picture of it is `gate` in forms.ts.
+vec4 stream(){
+  float pick=fract(aSeed.w*97.31), wide=fract(aSeed.z*53.17), small=fract(aSeed.x*811.7)+fract(aSeed.y*577.3)+fract(aSeed.z*331.9)-1.5;
+  if(pick<.07) return vec4(.55+(aSeed.x-.5)*.012,(step(.5,aSeed.y)*2.-1.)*(.17+pow(aSeed.z,1.8)*1.8),0.,1.);
+  float k=floor(aSeed.x*46.), spread=k/45.-.5;
+  float speed=.035+.02*fract(k*.618);
+  if(pick>.72) return vec4(.55+fract(aSeed.y+uTime*speed*1.3)*2.15,spread*.26+small*(wide<.3?.012:.003),0.,1.);
+  float t=1.-pow(fract(aSeed.y-uTime*speed),1.35);
+  float e=t*t*(3.-2.*t);
+  float loose=small*(wide<.3?.22*(1.-t)+.01:.006);
+  float wave=(sin(t*4.+k*1.7+uTime*.12)*.13+sin(t*9.+k*4.1-uTime*.2)*.03)*(1.-e);
+  return vec4(-2.7+t*3.25,spread*4.*(1.-e)+spread*.26*e+wave+loose,sin(k*2.1)*.9*(1.-e),1.);
+}
 vec4 form(float kind,vec4 stored){
   if(kind<.5) return body();
   if(kind<1.5) return sea();
+  if(kind>3.5) return stream();
+  // Grains around a picture drift slowly.
+  if(stored.z>5.){
+    vec3 q=vec3(stored.xy*.8,uTime*.11);
+    return vec4(stored.xy+vec2(snoise(q),snoise(q+23.7))*.16,0.,.62);
+  }
   return vec4(stored.xyz,1.);
 }
 // At night light adds up, so crowded forms need dimmer grains than loose ones.
 float lamp(float kind,vec4 stored){
+  if(kind>3.5) return .4*(.35+1.3*aSeed.z*aSeed.z);
   return kind>1.5?stored.w:(kind<.5?.95:.8)*(.35+1.3*aSeed.z*aSeed.z);
 }
 void main(){
   // Grains leave one after another, never all together.
   float t=clamp(uMix*1.7-aSeed.w*.7,0.,1.);
   t=t*t*(3.-2.*t);
-  vec4 a=t<1.&&uFrom<2.5?form(uFrom,aFrom):vec4(0.);
-  vec4 b=t>0.||uFrom>2.5?form(uTo,aTo):a;
+  bool gathers=uFrom>2.5&&uFrom<3.5;
+  vec4 a=t<1.&&!gathers?form(uFrom,aFrom):vec4(0.);
+  vec4 b=t>0.||gathers?form(uTo,aTo):a;
   // Loose grains wait around their own places, so the picture can be read before it is sharp.
-  if(uFrom>2.5) a=vec4(b.xyz+(aSeed.xyz-.5)*(.25+aSeed.w)*1.5,b.w*step(aSeed.y,.7));
+  if(gathers) a=vec4(b.xyz+(aSeed.xyz-.5)*(.25+aSeed.w)*1.5,b.w*step(aSeed.y,.7));
   if(t>=1.) a=b;
   vec4 p=mix(a,b,t);
   float travel=t*(1.-t)*4.;
@@ -92,6 +115,7 @@ void main(){
     vec3 s=p.xyz*.55+vec3(aSeed.xy*.35,uTime*.06);
     p.xyz+=travel*.62*vec3(snoise(s),snoise(s+17.3),snoise(s-31.7))*(.35+aSeed.z);
   }
+  p.y+=uWind*(.15+aSeed.z*aSeed.z*1.4);
   p.xyz*=uScale;
   // The camera sits 9 units back.
   vec3 view=uTurn*p.xyz+uShift+vec3(0.,0.,-9.);

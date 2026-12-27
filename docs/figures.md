@@ -1,6 +1,6 @@
 # How the grain figures work
 
-The large pictures on the inner pages are made of many small grains that come together when you scroll to them. The lines on the home page and at the end of each page are simpler. They have their own file, [`src/lib/strands.ts`](../src/lib/strands.ts), and need no WebGL. This page is for people who read the code.
+The large pictures are made of many small grains that come together when you scroll to them. The lines at the end of the inner pages are simpler. They have their own file, [`src/lib/strands.ts`](../src/lib/strands.ts), and need no WebGL. This page is for people who read the code.
 
 ## The parts
 
@@ -15,7 +15,7 @@ The large pictures on the inner pages are made of many small grains that come to
 ## From the page to the picture
 
 1. A figure is still far below the window. An `IntersectionObserver` notices that it comes closer, and the worker starts to count its shape.
-2. The figure enters the window. The grains gather by the clock, in about a second. Nothing reads the scroll position, so a jump from the menu never leaves a half-made picture.
+2. The figure enters the window. The grains gather by the clock, in about a second. A jump from the menu never leaves a half-made picture. Only a figure with `stops` follows the scroll.
 3. One hidden canvas draws every figure and copies the result into the box of each. A browser allows only a few WebGL canvases, so one for all is safer.
 4. If the figure turns into a real picture, the sharp picture fades in and the grains leave.
 5. The figure leaves the window, and drawing stops.
@@ -37,6 +37,8 @@ The large pictures on the inner pages are made of many small grains that come to
 | --- | --- |
 | `form` | Name of the shape |
 | `span` | How much space the box shows from top to bottom. The usual value is 5. A larger number makes the figure smaller |
+| `stops` | Names of several forms. A script calls `follow(box, 1.5)` to put the grains between the second and the third. See [`src/lib/home/way.ts`](../src/lib/home/way.ts) |
+| `wide` | How wide the form is. In a narrower box it becomes smaller, so nothing is cut |
 | `label` | What the figure shows, for people who don't see it. Leave it out for decoration |
 
 ## Add a shape
@@ -44,4 +46,4 @@ The large pictures on the inner pages are made of many small grains that come to
 1. Write a function in `src/lib/forms.ts` that takes the number of grains and returns their places as a `Float32Array`.
 2. Add its name to `made` in `src/lib/shapes.worker.ts`.
 3. Use the name as `form` in a page.
-4. Run `pnpm check` and look at the page in day and night colours, on a phone and with less motion switched on.
+4. Run `pnpm check` and look at the page in day and night colours, on a phone and with strong contrast switched on.

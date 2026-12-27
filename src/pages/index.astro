@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
-import Asks from '../components/Asks.astro';
+import Assembly from '../components/Assembly.astro';
 import Call from '../components/Call.astro';
 import End from '../components/End.astro';
 import Face from '../components/Face.astro';
 import Free from '../components/Free.astro';
+import Grain from '../components/Grain.astro';
 import Mail from '../components/Mail.astro';
 import Out from '../components/Out.astro';
+import Phone from '../components/Phone.astro';
 import Pic from '../components/Pic.astro';
 import Who from '../components/Who.astro';
 import sendyDay from '../assets/phone-day.avif';
@@ -18,10 +20,10 @@ import gasless from '../assets/gasless-sent.avif';
 import gaslessFilm from '../assets/gasless.mp4?url';
 import tronergyDay from '../assets/balance-light.avif';
 import tronergyNight from '../assets/balance-dark.avif';
-import photo from '../assets/vladyslav-prytula.jpg';
 import { line } from '../data';
 import type { Question } from '../graph';
 import { limit } from '../limit';
+import { frames } from '../places';
 import { products } from '../products';
 import { steps } from '../steps';
 
@@ -35,13 +37,14 @@ const answers: Question[] = [
 ];
 const checks = [
   ['An agent uses the app', 'From start to end, like a tester.'],
-  ['It finds a mistake', 'Example: two quick taps, two payments.'],
+  ['It finds a mistake', 'Two quick taps, two payments.'],
   ['Another agent repairs it', 'Then the first one tries again.'],
   ['I try it last', 'Any mistake left after that is mine.'],
 ];
-const cursors = [['one', 'Agent'], ['two', 'Another agent'], ['man', 'Vladyslav']];
 const fits = limit.fits(limit.usual);
 const phone = { widths: [200, 320, 400, 520, 640], sizes: '(max-width: 900px) 130px, 230px' };
+const film = frames.gasless;
+const face = frames.face;
 const wide = { widths: [640, 1000, 1500], sizes: '(max-width: 900px) 84vw, 42vw' };
 ---
 <Base kind="home" crumb="Vladyslav Prytula" title="Freelance developer for your app or MVP | Vladyslav Prytula" headline={`${pitch} ${proof}`}
@@ -63,6 +66,7 @@ const wide = { widths: [640, 1000, 1500], sizes: '(max-width: 900px) 84vw, 42vw'
     </div>
 
     <div class="products" id="products" role="group" aria-label="Three products I built">
+      <Grain form="group" span={5}>
       <div class="stage">
         <div class="item desk" data-item="tronergy">
           <Pic class="day" src={tronergyDay} alt="Tronergy’s customer dashboard with the balance, a chart, and recent orders." first {...wide} />
@@ -78,6 +82,7 @@ const wide = { widths: [640, 1000, 1500], sizes: '(max-width: 900px) 84vw, 42vw'
           <video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-day={gaslessFilm} data-night={gaslessFilm}></video>
         </div>
       </div>
+      </Grain>
       <p class="label">Sendy: version 2, in development, example data. Gasless: test version. Tronergy: test account.</p>
       <div class="names">
         {products.map(({ id, name, kind }) => <button type="button" data-show={id} aria-pressed="false"><b>{name}</b>{' '}<span>{kind}</span></button>)}
@@ -89,96 +94,99 @@ const wide = { widths: [640, 1000, 1500], sizes: '(max-width: 900px) 84vw, 42vw'
     </div>
   </section>
 
-  <section class="part" id="start">
-    <h2>How it goes</h2>
-    <p class="gist">The code and all accounts are yours from day one, even if we stop after the first task.</p>
-    <div class="way">
-      <canvas id="way" aria-hidden="true"></canvas>
-      <ol>{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+  <section class="way" id="start">
+    <div class="chapter">
+      <h2>How it goes</h2>
+      <p>The code and all accounts are yours from day one, even if we stop after the first task.</p>
     </div>
+    <div class="view"><Grain form="idea" stops="idea first app launch" span={5} wide={4.7} label="Many loose threads turn into one screen, then into an app, and the app goes out to people." /></div>
+    <ol>{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
   </section>
 
-  <section class="part" id="work">
-    <h2>Three products I built</h2>
-    <p class="gist">I was the developer on each of them at XPAID, a company that makes payment products, from August 2024 to December 2026. If your customers need to order, pay, and see what they bought, I’ve built that.</p>
-    <div class="rows">
-      {products.map(({ id, name, about, outside, note }) => (
-        <article id={id}>
+  <section id="work">
+    <div class="chapter">
+      <h2>Three products I built</h2>
+      <p>I was the developer on each of them at XPAID, a company that makes payment products, from August 2024 to December 2026.</p>
+    </div>
+    {products.map(({ id, name, about, outside, note }, i) => (
+      <article class:list={['room', { flip: i === 1 }]} id={id}>
+        <div class="words">
           <h3>{name}</h3>
           <p>{about}</p>
           <div class="links">
-            <a href={`/${id}/`}>How I built it<span class="sr">: {name}</span></a>{' '}
-            <Out href={outside.href}>{outside.text}</Out>{' '}
-            {note && <small>{note}</small>}
+            <a class="go" href={`/${id}/`}>How I built it<span class="sr">: {name}</span></a>{' '}
+            <Out class="go" href={outside.href}>{outside.text}</Out>
           </div>
-        </article>
-      ))}
-    </div>
+          {note && <p class="soft">{note}</p>}
+        </div>
+        {id === 'sendy' && <Phone />}
+        {id === 'gasless' && (
+          <figure class="phone">
+            <Grain form="hundred" span={film.span} wide={4.6}>
+              <div class="frame-gasless" data-sharp="gasless" data-tall={film.tall} data-round={film.round} data-bright>
+                <div class="device card">
+                  <Pic src={gasless} alt="Gasless Wallet inside Telegram, with a finished payment." sizes="(max-width: 900px) 60vw, 380px" />
+                  <video muted loop playsinline preload="none" aria-hidden="true" data-day={gaslessFilm} data-dark={gaslessFilm}><track kind="captions" srclang="en" label="No sound" src="/silent.vtt" /></video>
+                </div>
+              </div>
+            </Grain>
+            <figcaption>It can pay up to 100 people at once. Test version.</figcaption>
+          </figure>
+        )}
+        {id === 'tronergy' && <Assembly />}
+      </article>
+    ))}
   </section>
 
-  <section class="part two" id="limit">
+  <section class="room" id="limit">
     <div class="words">
       <h2>Your customers can order through Claude</h2>
-      <p>I built this for Tronergy. One order buys a lower fee for one payment.</p>
-      <p>A customer asks Claude or ChatGPT to place orders and sets how much it may spend in 24 hours. The server refuses every order above that.</p>
-      <p><a class="go" href="/tronergy/#spending">How the limit works</a></p>
+      <p>I built this for Tronergy. A customer sets how much Claude or ChatGPT may spend. The server refuses every order above that.</p>
+      <a class="go" href="/tronergy/#spending">How the limit works</a>
     </div>
     <div class="talk" role="group" aria-label="Example of a chat with Claude">
       <p class="me"><span class="sr">Customer: </span>Order the lower fee for my next three payments.</p>
-      <p class="ai"><b>Claude</b> One order costs about $1.20. Shall I place all three?</p>
-      <p class="me"><span class="sr">Customer: </span>Yes, please.</p>
-      <p class="ai"><b>Claude</b> <span class="reply" id="reply" aria-live="polite">{limit.replies[fits]}</span></p>
+      <Grain form={`orders-${fits}`} span={2.3} wide={5} />
+      <p class="reply" id="reply" aria-live="polite">{limit.replies[fits]}</p>
       <div class="bar">
         <label for="cap">Move the limit</label>
-        <div class="track">
-          {[0, 1, 2].map((i) => <span class:list={['order', { ok: i < fits }]}><b>{i < fits ? 'Paid' : 'Refused'}</b></span>)}
-          <span class="cap" aria-hidden="true"><span id="amount">{limit.money(limit.usual)}</span></span>
-          <input id="cap" type="range" min="0" max={limit.most} step="0.5" value={limit.usual} aria-valuetext={limit.money(limit.usual)} />
-        </div>
-        <p class="soft small">Example with rounded prices from a test order. The real limit is in TRX, the network’s own coin. It starts at 10 TRX, about $3.</p>
+        <span class="amount" id="amount" aria-hidden="true">{limit.money(limit.usual)}</span>
+        <input id="cap" type="range" min="0" max={limit.most} step="0.5" value={limit.usual} aria-valuetext={limit.money(limit.usual)} />
       </div>
+      <p class="soft small">Example with rounded prices: one order costs about $1.20.</p>
     </div>
   </section>
 
-  <section class="part two flip" id="checks">
+  <section class="room flip" id="checks">
     <div class="words">
       <h2>What happens after AI writes the code</h2>
-      <ol class="steps">
-        {checks.map(([name, text], i) => <li><button type="button" data-step={i + 1}><b>{name}</b>{' '}<span>{text}</span></button></li>)}
-      </ol>
-      <p>Payment code gets extra tests. I also break code on purpose, to see if the tests notice.</p>
-      <p><a class="go" href="/ai-agents/#checks">How I check code that AI writes</a></p>
+      <ol class="four">{checks.map(([name, text]) => <li><b>{name}</b> <span>{text}</span></li>)}</ol>
+      <a class="go" href="/ai-agents/#checks">How I check code that AI writes</a>
     </div>
-    <div class="scene" id="scene" role="img" aria-label="Example: AI agents test a Pay button, repair it, and Vladyslav tries it last.">
-      <div class="app" aria-hidden="true">
-        <canvas class="pic"></canvas><i></i><i class="short"></i>
-        <div class="paid"><span>Paid</span><span class="twice hide">Paid</span></div>
-        <div class="pay">Pay</div>
-      </div>
-      <div class="note" aria-hidden="true">Two taps,<br>two payments</div>
-      {cursors.map(([id, name]) => (
-        <div class:list={['cursor', id, { off: id !== 'man' }]} aria-hidden="true">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2.500 17 9l-6 2.200L8.600 17Z" /></svg>
-          <span>{id === 'man' && <Pic src={photo} alt="" sizes="24px" widths={[48, 72]} />}{name}</span>
-        </div>
-      ))}
+    <div class="gate">
+      <Grain form="stream" span={5.7} wide={5.7} label="The work of many agents comes together at one gate and leaves as one." />
+      <Face class="keeper" sizes="72px" widths={[76, 128, 152]} />
     </div>
   </section>
 
-  <Asks heading="Before you hire one person" items={answers} />
+  <section class="part asks" id="questions">
+    <h2>Before you hire one person</h2>
+    <div class="needs">{answers.map(([question, answer]) => <div><h3>{question}</h3><p>{answer}</p></div>)}</div>
+  </section>
 
-  <section class="part two me" id="me">
+  <section class="room me" id="me">
     <div class="words">
       <h2>Who you’ll work with</h2>
-      <p>I studied software development in Ukraine, and now I live in Bratislava. I started at XPAID in August 2024 with the screens people see and tap. Three months later, I was writing the servers too.</p>
-      <p>I wrote the first versions of two products by hand. Sendy is made with AI agents from the first line of code. I’d like to build yours next.</p>
+      <p>I studied software development in Ukraine, and now I live in Bratislava. I wrote the first versions of two products by hand. Sendy is made with AI agents from the first line of code. I’d like to build yours next.</p>
       <h3>Hiring for a team?</h3>
       <p>I work with React Native, Expo, React, Next.js, TypeScript, Node.js, and PostgreSQL. I speak English (B1), Ukrainian, and Russian.</p>
-      <p><a class="go" href="/hiring/">See my CV</a> <a class="go" href="/about/">More about me</a></p>
+      <div class="links"><a class="go" href="/hiring/">See my CV</a> <a class="go" href="/about/">More about me</a></div>
     </div>
-    <Face class="portrait" sizes="400px" widths={[400, 560, 770]} />
+    <Grain form="face" span={face.span}>
+      <div class="frame-face" data-sharp="face" data-tall={face.tall} data-round={face.round}><Face class="portrait" sizes="(max-width: 900px) 84vw, 560px" widths={[320, 560, 770]} /></div>
+    </Grain>
   </section>
 
-  <End heading="What would you like to build?" text="Bring a sketch, a demo you made with AI, or an app that isn’t finished. If it’s still in your head, we can start there." note="Two sentences are enough." />
+  <End heading="What would you like to build?" text="Bring a sketch, a demo you made with AI, or an app that isn’t finished. If it’s still in your head, we can start there." note="Two sentences are enough." alive />
   <script>import '../lib/home';</script>
 </Base>

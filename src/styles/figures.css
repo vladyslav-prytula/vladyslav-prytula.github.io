@@ -1,0 +1,141 @@
+/* The product figures: a phone, the dashboard that comes together, and the drawings with words. */
+figcaption {
+  max-width: 34em;
+  margin-top: 1.1em;
+  color: var(--soft);
+  font-size: max(14px, 0.86em);
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.device {
+  position: relative;
+  height: calc(100% * var(--fit));
+  min-width: 0;
+  aspect-ratio: var(--shape); /* Safari would count another width from the picture inside. */
+}
+
+.board {
+  position: relative;
+  width: 100%;
+}
+
+/* Each path meets the dashboard edge at 25% or 67% of the board width. */
+.assembly {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 78svh, 800px);
+}
+
+.phone figcaption {
+  max-width: 27em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.device img {
+  width: 100%;
+  height: 100%;
+}
+
+.device video {
+  position: absolute;
+  top: 1.01%;
+  left: 2.14%;
+  width: 95.72%;
+  height: 97.98%;
+  border-radius: 15.4% / 7.1%;
+  object-fit: cover;
+}
+
+/* Each word has its own ground, so it is easy to read over the grains. */
+.board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.board span {
+  position: absolute;
+  width: fit-content;
+  padding: 0 0.3em;
+  background: var(--paper);
+  font-size: clamp(0.83rem, 0.5rem + 0.65vw, 1.15rem);
+  font-weight: 520;
+  line-height: 1.22;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.assembly figcaption {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* A picture without a phone around it. */
+.card video {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--round);
+}
+
+.phone .grain {
+  width: 100%;
+  height: clamp(420px, 78svh, 860px);
+}
+
+.board .left {
+  text-align: left;
+  transform: translateY(-50%);
+}
+
+.board .right {
+  text-align: right;
+  transform: translate(-100%, -50%);
+}
+
+.board .big {
+  font-size: clamp(1.18rem, 0.6rem + 1.8vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.assembly .grain {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  margin-top: 25.175%;
+  aspect-ratio: 2000 / 1190;
+}
+
+.device video:not([src]) {
+  visibility: hidden;
+}
+
+/* A black phone on a black page needs a thin edge. */
+.night .device::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #adb0b2;
+  border-radius: 16.8% / 7.8%;
+  pointer-events: none;
+}
+
+.night .card::after {
+  border-radius: var(--round);
+}
+
+@media (width <= 900px) {
+  .phone .grain {
+    height: min(150vw, 78svh);
+    min-height: 440px;
+  }
+}

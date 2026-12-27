@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0 (December 2026)
+
+- The grain figures are back on the home page. The three products gather out of grain, and the ones you don't look at fall back into it
+- "How it goes" is one flow of grains that follows the scroll: an idea, the first screen, the app, the launch
+- Each product has a screen of its own. One payment to a hundred people turns into Gasless Wallet, and six parts come together in Tronergy
+- The orders through Claude are grains too: what fits the limit passes, the rest falls apart
+- The work of the agents flows through one gate, my photo gathers out of grain, and a living shape stands at the end
+- Fewer and larger words. The four questions stand in one calm list
+- Safari shows the product pictures in their right width
+- The page moves for everyone, also when the computer asks for less motion
+
 ## 3.0.3 (December 2026)
 
 - Sendy: the tools behind the app, what happens when money changes networks, and the service that reads all three
