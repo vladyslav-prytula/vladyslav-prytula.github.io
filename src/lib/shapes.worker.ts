@@ -18,12 +18,16 @@ function able() {
   } catch { return undefined; }
 }
 
+function count(form: string, grains: number) {
+  const make = made.get(form);
+  if (typeof make !== 'function') throw new Error(`No shape named ${form}`);
+  return make(grains);
+}
+
 addEventListener('message', ({ data }: MessageEvent<Order | Look>) => {
   if ('look' in data) { postMessage({ able: able() } satisfies Answer); return; }
-  const { key, form, count, image, tall = 4, bright = false, round = 0, halo = false } = data;
-  const make = made.get(form);
-  if (!image && typeof make !== 'function') throw new Error(`No shape named ${form}`);
-  const shape = image ? forms.picture(count, image, tall, bright, round, halo) : make!(count);
+  const { key, form, count: grains, image, tall = 4, bright = false, round = 0, halo = false } = data;
+  const shape = image ? forms.picture(grains, image, tall, bright, round, halo) : count(form, grains);
   image?.close();
   postMessage({ key, shape } satisfies Answer, { transfer: [shape.buffer] });
 });
