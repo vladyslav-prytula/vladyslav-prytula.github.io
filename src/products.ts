@@ -8,7 +8,7 @@ export const products: Product[] = [
     told: 'Version 1.0 came out on 14 December.',
     about: 'An iPhone app for sending digital dollars, a kind of crypto. I built all of it with AI agents, in about six months from first code to the App Store.',
     outside: { text: 'Open in the App Store', href: links.sendy },
-    note: 'XPAID owns it, so the store shows that name. The store has version 1.0. My picture shows version 2, in development.',
+    note: 'The company I built it for owns it, so the store shows its name. The store has version 1.0. My picture shows version 2, in development.',
   },
   {
     id: 'gasless', name: 'Gasless Wallet', short: 'Gasless', kind: 'in Telegram',

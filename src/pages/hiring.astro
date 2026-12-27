@@ -35,20 +35,20 @@ const steps: [string][] = [
     ['Can you join for one project?', 'Yes, for your own product or for a client’s. I can take on the whole project or work alongside your developers. They can review every change before it goes in. We agree on the price first and start with one small paid task.', { text: 'How a project goes', href: '/#start' }],
     ['How do you check code that agents write?', 'Agents run the tests and review each other’s code. Code that moves money also gets extra tests and a final check from me. I try the complete product before release. Once an agent made a failing check easier to pass. Changes like that are now refused.'],
     ['How does remote work go?', 'I live in Bratislava, so I’m on Central European Time. Once a week I tell you what’s ready and what comes next. If the job needs it, I can work US East Coast hours and travel for a few days each quarter.'],
-    ['Can we talk through your code?', 'I can walk you through how the products work and why I made specific choices. The source code belongs to XPAID. You can read the small library I published for Tronergy.', { text: 'See the library on GitHub', href: links.library }],
+    ['Can we talk through your code?', 'I can walk you through how the products work and why I made specific choices. The source code belongs to the company I built them for. You can read the small library I published for Tronergy.', { text: 'See the library on GitHub', href: links.library }],
   ]}
   endTitle="Tell me about your team"
   ask="Send the role, or two or three lines about the project. What would you like me to take on first?"
 >
   <Fragment slot="summary">
     <p>I’m looking for a job from {available}, in Bratislava or remote: product engineer, full-stack or React Native developer, or the founding engineer of a startup. You can also hire me as a freelance product engineer.</p>
-    <p>At XPAID, a company that makes payment products, I was the developer on three live products: the screens, the servers, and the release. The latest is Sendy, an iPhone app that I built with AI agents.</p>
+    <p>At a company that makes payment products, I was the developer on three live products: the screens, the servers, and the release. The latest is Sendy, an iPhone app that I built with AI agents.</p>
     <p>You can check my work in two minutes: <Out href={links.sendy}>Sendy on the App Store</Out>, <Out href={links.mercato}>a bug I explained and the maintainer fixed</Out>, and <Out href="https://docs.tronergy.io/docs/guides/mcp">how people order from Tronergy through Claude or ChatGPT</Out>, on the MCP server I built.</p>
   </Fragment>
   <Facts slot="proof" items={[
     ['Available from', available],
     ['Looking for', 'A full-time job first. A contract or one project is fine too.'],
-    ['Experience', 'XPAID, August 2024 to December 2026'],
+    ['Experience', 'A company that makes payment products, August 2024 to December 2026'],
     ['Worked on', 'Payments and fintech, crypto wallets, an iOS app, a Telegram Mini App, and a paid web service'],
     ['Location', 'Bratislava, Slovakia (CET), or remote'],
     ['Mobile and web', 'React Native, Expo, React, Next.js, and Telegram Mini Apps.', { text: 'My React Native work', href: '/react-native-developer/' }],
@@ -60,19 +60,19 @@ const steps: [string][] = [
 
   <Part heading="How I became a product engineer">
     <p>I studied software development in Cherkasy, Ukraine, for four years. Now I live in Bratislava.</p>
-    <p>I started at XPAID in August 2024. My first task was the React screens for Gasless Wallet, an app inside Telegram. By November, I was writing its server too. Then came Tronergy, a paid web service for companies.</p>
+    <p>I started my last job in August 2024. My first task was the React screens for Gasless Wallet, an app inside Telegram. By November, I was writing its server too. Then came Tronergy, a paid web service for companies.</p>
     <p>I wrote the first versions of both by hand. When I built the next versions with AI agents, I already knew how the parts fit together and what to look for in the code.</p>
     <p>In 2026, I built Sendy, an iPhone app, with agents from the first line of code. It came out on the App Store on 14 December, about six months after the first code.</p>
     <p>AI agents write most of my code now. I check the result before release, and if there’s a mistake in it, it’s mine.</p>
   </Part>
 
   <section class="part columns">
-    <h2>At XPAID from August 2024 to December 2026</h2>
+    <h2>What I built from August 2024 to December 2026</h2>
     <Three />
   </section>
 
   <Part heading="What I know about moving money" id="payments">
-    <p>At XPAID, I also designed and built most of a payment platform, with a small team. It exchanged a local currency for digital dollars. It was a beta and wasn’t released.</p>
+    <p>In the same job, I also designed and built most of a payment platform, with a small team. It exchanged a local currency for digital dollars. It was a beta and wasn’t released.</p>
     <p>One exchange goes through several companies, and any step can fail. So every payment there runs as a workflow in Temporal, a tool that remembers where a payment stopped. If a step fails, the finished ones are undone. If the money has already left, a person decides what happens next.</p>
     <p>For the bookkeeping, we took Blnk, a ready open source ledger. It writes every movement of money twice, so the totals can be checked. That’s how I like to start: I look for something well tested, try it in a small experiment, and build on it.</p>
     <p>I also build crypto wallets. TRON is the network I know best: how a transfer works, what it costs, and how to check that it arrived. I’ve done much less with Ethereum.</p>

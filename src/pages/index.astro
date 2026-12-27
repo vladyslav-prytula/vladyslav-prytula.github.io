@@ -89,7 +89,7 @@ const wide = { widths: [640, 1000, 1500], sizes: '(max-width: 900px) 84vw, 42vw'
         {products.map(({ id, name, kind }) => <button type="button" data-show={id} aria-pressed="false"><b>{name}</b>{' '}<span>{kind}</span></button>)}
       </div>
       <div class="lines">
-        <p class="on" data-line="">I built all three at XPAID, my last job. They’re live.</p>
+        <p class="on" data-line="">I built all three in my last job. They’re live.</p>
         {products.map(({ id, short, name, told }) => <p data-line={id}>{told} <a href={`/${id}/`}>How I built {short ?? name}</a></p>)}
       </div>
     </div>
@@ -108,7 +108,7 @@ const wide = { widths: [640, 1000, 1500], sizes: '(max-width: 900px) 84vw, 42vw'
   <section id="work">
     <div class="chapter">
       <h2>Three products I built</h2>
-      <p>I was the developer on each of them at XPAID, a company that makes payment products, from August 2024 to December 2026.</p>
+      <p>I was the developer on each of them at a company that makes payment products, from August 2024 to December 2026.</p>
       <p>Is your product about payments or crypto? <a href="/hiring/#payments">See what I know about moving money</a>.</p>
     </div>
     {products.map(({ id, name, about, outside, note }, i) => (

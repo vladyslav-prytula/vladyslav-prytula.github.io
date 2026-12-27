@@ -7,7 +7,7 @@ const text = `# Vladyslav Prytula
 
 Vladyslav is open to a project or a job, in Bratislava or remote. A project goes in four steps: a free call, one small paid task at a price agreed on first, news every week, and the launch. The client owns the code and all accounts from day one. For 30 days, Vladyslav repairs anything the work breaks at no extra cost.
 
-From August 2024 to December 2026, Vladyslav worked at XPAID, a company that makes payment products, and was the developer on three products there: Sendy, Gasless Wallet, and Tronergy. All three are live. The first versions of Gasless Wallet and Tronergy were written by hand, later versions with AI agents. The whole app Sendy was built with AI agents. Vladyslav decides what to build, checks it before release, and answers for the result.
+From August 2024 to December 2026, Vladyslav worked at a company that makes payment products, and was the developer on three products there: Sendy, Gasless Wallet, and Tronergy. All three are live. The first versions of Gasless Wallet and Tronergy were written by hand, later versions with AI agents. The whole app Sendy was built with AI agents. Vladyslav decides what to build, checks it before release, and answers for the result.
 
 - Works with: TypeScript, React, React Native, Expo, Next.js, Node.js, NestJS, PostgreSQL, Redis, Supabase, Telegram Mini Apps, Model Context Protocol (MCP), Claude Code, and Codex. Some Swift.
 - Languages: English (B1), Ukrainian, and Russian.
@@ -31,7 +31,7 @@ From August 2024 to December 2026, Vladyslav worked at XPAID, a company that mak
 
 ## Work anyone can check
 
-- [Sendy in the App Store](${links.sendy}): the released app. The seller is XPAID
+- [Sendy in the App Store](${links.sendy}): the released app
 - [Tronergy for AI assistants](https://docs.tronergy.io/docs/guides/mcp): guide to the MCP server Vladyslav built. Claude or ChatGPT can place orders, up to a limit the customer sets for 24 hours
 - [Tests of an open library](${links.testReport}): a tool changed the code on purpose in 1,001 ways, and the tests found 977
 - [Which AI models know when to buy nothing?](${root}when-to-buy-nothing/): a test of seven AI models with ten decisions about a payment fee. There were 3 unsafe purchases in 210 answers, all from one model. Tronergy sells some of the options in the test

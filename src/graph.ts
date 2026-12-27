@@ -10,7 +10,6 @@ export interface Page {
   questions?: Question[]; steps?: [name: string, text?: string][]; /** What the steps are for. Without it they are the steps of a project. */ way?: { name: string; description: string }; products?: string[];
 }
 const me = { '@id': `${root}#me` };
-const xpaid = { '@type': 'Organization', '@id': `${root}#xpaid`, name: 'XPAID' };
 
 const skills = 'React Native, Expo, React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, AI coding agents';
 const person = {
@@ -25,19 +24,18 @@ const person = {
   knowsLanguage: ['en', 'uk', 'ru'],
   alumniOf: [
     { '@type': 'EducationalOrganization', '@id': `${root}#college`, name: 'Cherkasy Polytechnic Technical College', address: { '@type': 'PostalAddress', addressLocality: 'Cherkasy', addressCountry: 'UA' } },
-    { '@type': 'OrganizationRole', roleName: 'Developer', startDate: '2024-08', endDate: '2026-12', alumniOf: xpaid },
   ],
   sameAs: profiles,
 };
 
 const app = (id: string, name: string, description: string, url: string, page: string, operatingSystem: string, more = {}) => ({
   '@type': 'SoftwareApplication', '@id': `${root}#${id}`, name, description, url, subjectOf: `${root}${page}/`, operatingSystem, applicationCategory: 'FinanceApplication',
-  author: me, publisher: { '@id': `${root}#xpaid` }, inLanguage: 'en', ...more,
+  author: me, inLanguage: 'en', ...more,
 });
 const apps: Record<string, object> = {
   sendy: app('sendy', 'Sendy', 'An iPhone app for sending digital dollars.', links.sendy, 'sendy', 'iOS 17.0 or later', {
     softwareVersion: '1.0', datePublished: '2026-12-14', image: `${root}share/sendy.png`, installUrl: links.sendy,
-    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url: links.sendy, seller: { '@id': `${root}#xpaid` } },
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url: links.sendy },
   }),
   gasless: app('gasless', 'Gasless Wallet', 'A wallet for digital dollars that opens inside Telegram.', links.gasless, 'gasless', 'Telegram', { image: `${root}share/gasless.png` }),
   tronergy: app('tronergy', 'Tronergy', 'A paid web service that can lower fees for companies that send digital dollars.', links.tronergy, 'tronergy', 'Web', { image: `${root}share/tronergy.png` }),
