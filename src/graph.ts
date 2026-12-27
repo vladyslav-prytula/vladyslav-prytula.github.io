@@ -21,7 +21,7 @@ const person = {
   address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'Work and projects', email: address, url: links.call, availableLanguage: ['English', 'Ukrainian', 'Russian'] },
   hasOccupation: { '@type': 'Occupation', name: 'Product engineer', occupationLocation: { '@type': 'City', name: 'Bratislava' } },
-  knowsAbout: ['Product engineering', 'AI coding agents', 'Claude Code', 'Codex', 'Model Context Protocol', 'React Native', 'Expo', 'iOS apps', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Redis', 'Telegram Mini Apps', 'Payments', 'Stablecoins'],
+  knowsAbout: ['Product engineering', 'AI coding agents', 'Claude Code', 'Codex', 'Model Context Protocol', 'React Native', 'Expo', 'iOS apps', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Redis', 'Telegram Mini Apps', 'Payments', 'Payment ledgers', 'Temporal', 'Crypto wallets', 'Stablecoins', 'TRON'],
   knowsLanguage: ['en', 'uk', 'ru'],
   alumniOf: [
     { '@type': 'EducationalOrganization', '@id': `${root}#college`, name: 'Cherkasy Polytechnic Technical College', address: { '@type': 'PostalAddress', addressLocality: 'Cherkasy', addressCountry: 'UA' } },
