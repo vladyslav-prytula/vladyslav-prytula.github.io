@@ -4,6 +4,7 @@
 
 - CV page: a part about payments. The platform with a ledger that I worked on, and which crypto network I know best
 - Home and about pages: links to it
+- New CV with the payment platform and TRON
 
 ## 3.2.1 (December 2026)
 
