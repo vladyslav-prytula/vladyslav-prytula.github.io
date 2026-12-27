@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.0 (December 2026)
+
+- CV page: the job comes first, and three things anyone can check stand next to it
+- Home page: a line for people at companies I applied to, and links to the pages about unfinished apps and iPhone apps
+- Unfinished apps: names Lovable and Bolt, and says what I check first
+- Tronergy: Claude and ChatGPT stand at the top, because that's what people look for
+- React Native: which digital dollars and networks Sendy works with
+- The product notes say why the store and my picture differ, and what you see first on Tronergy's website
+
 ## 3.1.0 (December 2026)
 
 - The grain figures are back on the home page. The three products gather out of grain, and the ones you don't look at fall back into it

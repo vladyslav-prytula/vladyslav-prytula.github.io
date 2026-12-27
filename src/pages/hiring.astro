@@ -23,9 +23,9 @@ const steps: [string][] = [
   id="hiring"
   crumb="CV and jobs"
   cv
-  tab="Freelance product or founding engineer"
+  tab="Product or founding engineer for hire"
   title="I can join your team and build whole products"
-  description={`Product engineer for your team: React, React Native, Node.js, PostgreSQL. Three live products. Available from ${available}.`}
+  description={`Product, full-stack and React Native engineer in Bratislava or remote. Three live products. For a job or a contract from ${available}.`}
   asksTitle="About working together"
   steps={steps}
   way={{ name: 'How a job or a contract with Vladyslav Prytula could start', description: path }}
@@ -41,13 +41,13 @@ const steps: [string][] = [
   ask="Send the role, or two or three lines about the project. What would you like me to take on first?"
 >
   <Fragment slot="summary">
-    <p>I’m a product engineer. I work on the screens people use, the servers behind them, and the release itself. I can join a startup, an agency, or a large company, full-time or for one project.</p>
-    <p>You can hire me as a freelance product engineer for one project, or as the founding engineer of your startup.</p>
-    <p>At XPAID, a company that makes payment products, I was the developer on three products. They work with digital dollars, a kind of crypto. The latest is Sendy, an iPhone app. I built all of it with AI agents, and it’s on the App Store.</p>
+    <p>I’m looking for a job from {available}, in Bratislava or remote: product engineer, full-stack or React Native developer, or the founding engineer of a startup. You can also hire me as a freelance product engineer.</p>
+    <p>At XPAID, a company that makes payment products, I was the developer on three live products: the screens, the servers, and the release. The latest is Sendy, an iPhone app that I built with AI agents.</p>
+    <p>You can check my work in two minutes: <Out href={links.sendy}>Sendy on the App Store</Out>, <Out href={links.mercato}>a bug I explained and the maintainer fixed</Out>, and <Out href="https://docs.tronergy.io/docs/guides/mcp">the guide to the MCP server I built</Out>.</p>
   </Fragment>
   <Facts slot="proof" items={[
     ['Available from', available],
-    ['Looking for', 'Product engineer, full-stack developer, React Native developer, or founding engineer. A full-time job, a contract, or one project.'],
+    ['Looking for', 'A full-time job first. A contract or one project is fine too.'],
     ['Experience', 'XPAID, August 2024 to December 2026'],
     ['Worked on', 'Payments and fintech, an iOS app, a Telegram Mini App, and a paid web service'],
     ['Location', 'Bratislava, Slovakia (CET), or remote'],

@@ -28,12 +28,13 @@ const answer = [
 <Case
   share="tronergy"
   crumb="Tronergy"
-  tab="Tronergy, web service with MCP"
+  tab="Tronergy: MCP server for Claude, ChatGPT"
   title="I built Tronergy twice. First by hand, then with AI agents."
-  description="Tronergy can lower fees for companies that send digital dollars. I built its shop, billing, dashboard, API and Telegram bot."
+  description="I built Tronergy, a paid web service, and its MCP server. Claude or ChatGPT can place orders, up to a limit the customer sets for 24 hours."
   facts={[
     ['Built at', 'XPAID'],
     ['For customers', 'Online shop, dashboard, billing, and Telegram bot'],
+    ['For AI assistants', 'An MCP server with 16 tools, for Claude and ChatGPT'],
     ['For developers', 'An API, code packages, and guides with tools you can try'],
     ['Runs on', 'Open Mercato, an open source platform'],
     ['Tools', 'TypeScript, Next.js, Node.js, PostgreSQL, and Redis'],
@@ -45,7 +46,7 @@ const answer = [
 >
   <Fragment slot="summary">
     <p>Tronergy is a paid web service. It can lower fees for companies that send <Out href={links.stablecoin}>digital dollars</Out>, a kind of crypto.</p>
-    <p>You can place an order in a web browser, connect your own software, or ask an AI assistant to do it for you.</p>
+    <p>You can place an order in a web browser, connect your own software, or ask Claude or ChatGPT to do it for you, up to a limit you set. I built that connection too. It’s called an MCP server.</p>
     <Go href={links.tronergy}>Tronergy’s website</Go>
   </Fragment>
 
