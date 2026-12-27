@@ -1,4 +1,4 @@
-import { calm, clamp, dots, fan, once, sow, Strands } from './strands';
+import { clamp, dots, fan, once, sow, Strands } from './strands';
 
 /** At the end of a page loose lines run from the right edge into the one button. */
 const canvas = document.querySelector<HTMLCanvasElement>('#lines')!;
@@ -24,7 +24,7 @@ function build() {
     const line = fan(i, all, { start: -40, stop, from: H * 0.42, spread: H * 1.05, to: mid + (i / (all - 1) - 0.5) * 9, wave: 16 });
     art.strand(line, { loose: (m) => (1 - clamp(m / stop)) * 10 + 1.3, each: 0.2 });
   }
-  art.draw(seen || calm.matches ? art.end + 200 : 0);
+  art.draw(seen ? art.end + 200 : 0);
 }
 function run(now: number) {
   began ||= now;
@@ -41,6 +41,6 @@ new IntersectionObserver((list, me) => {
 once(canvas, () => {
   if (!art) build();
   seen = true;
-  if (art && !calm.matches) requestAnimationFrame(run);
+  if (art) requestAnimationFrame(run);
 }, 0.45);
 addEventListener('tone', () => art?.draw(art.front));

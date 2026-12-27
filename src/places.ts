@@ -30,6 +30,7 @@ export const frames = {
   phone: { tall: 4.35, span: 4.6, round: 0.168, width: 760, height: 1614 },
   gasless: { tall: 4.05, span: 4.6, round: 0.047, width: 640, height: 1097 },
   tronergy: { tall: 4.05, span: 4.6, round: 0.047, width: 780, height: 1400 },
+  face: { tall: 3.8, span: 5, round: 0.04, width: 1, height: 1 },
   dashboard: { tall: 5, span: 5, round: 0.02, width: 2000, height: 1190 },
 } satisfies Record<string, Frame>;
 
@@ -41,4 +42,4 @@ export const boardsCss = Object.entries(boards).flatMap(([name, { ratio, labels 
   ...labels.map(({ x, y, w = 30 }, i) => `.board-${name} span:nth-of-type(${i + 1}){left:${x}%;top:${short(y / ratio)}%;width:${w}%}`),
 ]).join('\n');
 export const framesCss = Object.entries(frames).map(([name, { tall, span, round, width, height }]) =>
-  `.frame-${name}{--fit:${short(tall / span)};--round:${short(round * 100)}% / ${short((round * 100 * width) / height)}%}`).join('\n');
+  `.frame-${name}{--fit:${short(tall / span)};--round:${short(round * 100)}% / ${short((round * 100 * width) / height)}%;--shape:${width} / ${height}}`).join('\n');

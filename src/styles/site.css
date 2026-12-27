@@ -484,23 +484,8 @@ html:not(.js) #tone {
   mix-blend-mode: normal;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-  }
+@view-transition {
+  navigation: auto;
 }
 
 @media (forced-colors: active) {

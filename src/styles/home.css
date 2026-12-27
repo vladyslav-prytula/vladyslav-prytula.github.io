@@ -23,19 +23,6 @@
   margin-top: clamp(18px, 3.4svh, 32px);
 }
 
-.gist {
-  max-width: 33em;
-  margin-top: 1em;
-  font-size: 1.16em;
-}
-
-.two {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px var(--gap);
-  align-items: center;
-}
-
 /* The three products, each about as heavy as the others. */
 .products {
   grid-area: products;
@@ -51,8 +38,7 @@
   position: absolute;
   transform-origin: 50% 60%;
   transition:
-    transform 0.75s var(--out),
-    filter 0.5s var(--out),
+    transform 0.95s var(--out),
     z-index 0s 0.12s;
   cursor: pointer;
 }
@@ -84,6 +70,7 @@
 }
 
 .label {
+  position: relative;
   margin-top: 0.9em;
   color: var(--soft);
   font-size: max(13px, 0.8em);
@@ -102,230 +89,118 @@
   font-size: max(14px, 0.94em);
 }
 
-/* From idea to launch: one line that passes over the four steps. */
+/* A chapter opens with a few large words and much air. */
+.chapter {
+  padding: clamp(110px, 22svh, 240px) var(--edge) clamp(24px, 5svh, 60px);
+}
+
+/* One thought with one large figure. */
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 96px);
+  align-items: center;
+  min-height: min(98svh, 1080px);
+  padding: clamp(48px, 8svh, 100px) var(--edge);
+  scroll-margin-top: 40px;
+}
+
+.flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+/* From idea to launch: the grains stand still beside the words and change while the words pass. */
 .way {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gap);
 }
 
-.rows {
-  margin-top: clamp(24px, 5svh, 48px);
+.view {
+  position: sticky;
+  top: 64px;
+  grid-row: 2;
+  grid-column: 2;
+  align-self: start;
+  height: calc(100svh - 64px);
 }
 
-/* The limit */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.8em;
+}
+
 .talk {
   display: grid;
-  justify-items: start;
-  justify-self: end;
-  gap: 12px;
+  gap: 10px;
+  justify-self: center;
   width: 100%;
-  max-width: 620px;
+  max-width: 760px;
 }
 
 .reply {
-  display: block;
-  min-height: 3em;
+  min-height: 2.2em;
+  font-size: clamp(1.35rem, 1rem + 1.05vw, 2.2rem);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 .bar {
-  width: 100%;
-  margin-top: 10px;
-}
-
-.track {
-  position: relative;
-  height: 134px;
-  margin-top: 8px;
-  container-type: inline-size;
-}
-
-.track::before {
-  content: "";
-  position: absolute;
-  inset: 88px 0 auto;
-  height: 1px;
-  background: var(--rule);
-}
-
-.order {
-  position: absolute;
-  top: 34px;
-  z-index: 1;
   display: grid;
-  place-items: center;
-  width: calc(100% * 1.2 / 4.5 - 4px);
-  height: 54px;
-  border: 1.5px dashed var(--soft);
-  border-radius: 12px;
-  font-size: max(14px, 0.94em);
-  transition:
-    background-color 0.25s,
-    color 0.25s,
-    border-color 0.25s;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  margin-top: 14px;
 }
 
-/* --cap says how far the limit stands along the track, from 0 to 1. */
-.cap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100px;
-  transform: translateX(calc(var(--cap, 0.6667) * 100cqw));
-  pointer-events: none;
+.amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.cap::before {
-  content: "";
-  position: absolute;
-  top: 25px;
-  bottom: 0;
-  left: -1px;
-  width: 2px;
-  background: var(--ink);
-  box-shadow: 0 0 0 2px var(--paper);
-}
-
-/* After AI writes the code */
-.steps {
-  margin: 1.4em 0;
-}
-
-.scene {
+.gate {
   position: relative;
-  justify-self: center;
-  width: 100%;
-  max-width: 520px;
-  height: 480px;
-  overflow-x: clip;
 }
 
-.app {
+/* My photo stands on the line where everything comes together. */
+.keeper {
   position: absolute;
-  top: 10px;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  width: 224px;
-  height: 456px;
-  padding: 42px 15px 15px;
-  border: 5px solid var(--ink);
-  border-radius: 38px;
-  translate: -50%;
+  top: 50%;
+  width: clamp(48px, 5vw, 76px);
+  border-radius: 50%;
+  translate: -50% -50%;
 }
 
-.app::before {
-  content: "";
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  width: 62px;
-  height: 16px;
-  border-radius: 10px;
-  background: var(--ink);
-  translate: -50%;
-}
-
-.pic {
-  width: 100%;
-  height: 116px;
-}
-
-.paid {
+.four {
   display: grid;
-  gap: 8px;
-  margin-top: auto;
+  gap: 1.1em;
+  margin: 2em 0 1.4em;
 }
 
-.pay {
-  margin-top: 12px;
-  padding: 11px;
-  border-radius: 26px;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
-  text-align: center;
-  transition: scale 0.14s;
+.needs {
+  display: grid;
+  gap: clamp(36px, 7svh, 76px);
+  margin-top: clamp(44px, 9svh, 100px);
 }
 
-.tap {
-  scale: 0.93;
+[data-item="sendy"] {
+  left: 5cqw;
 }
 
-.fix {
-  animation: fix 1s linear;
-}
-
-@keyframes fix {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.note {
-  position: absolute;
-  top: 262px;
-  left: calc(50% + 128px);
-  font-size: max(14px, 0.86em);
-  font-weight: 600;
-  line-height: 1.3;
-  opacity: 0;
-  transition: opacity 0.35s;
-}
-
-.show {
-  opacity: 1;
-}
-
-.cursor {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(var(--x, 0), var(--y, 0));
-  transition:
-    transform 0.7s cubic-bezier(0.5, 0, 0.15, 1),
-    opacity 0.4s;
-}
-
-.off {
-  opacity: 0;
-}
-
-.portrait {
-  justify-self: end;
-  max-width: 400px;
-  border-radius: 22px;
-}
-
-.hero .who {
-  grid-area: who;
-}
-
-.hero .act {
-  grid-area: act;
+/* The living shape at the end. */
+.alive {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - 280px);
+  padding-block: 40px;
 }
 
 .lines p {
   grid-area: 1 / 1;
   visibility: hidden;
   opacity: 0;
-}
-
-.way p {
-  max-width: 24em;
-  margin-top: 0.35em;
-}
-
-.me p {
-  max-width: 33em;
-}
-
-.more p + p {
-  margin-top: 0.7em;
 }
 
 .hand img {
@@ -338,10 +213,6 @@
   object-fit: cover;
   opacity: 0;
   transition: opacity 0.12s;
-}
-
-.hand .run {
-  opacity: 1;
 }
 
 .chat video {
@@ -366,320 +237,164 @@
   font-size: max(14px, 0.9em);
 }
 
-.lines .on {
-  visibility: visible;
-  opacity: 1;
-  transition: opacity 0.35s;
-}
-
-.way canvas {
-  width: 100vw;
-  height: clamp(230px, 32svh, 320px);
-  margin: 18px 0 6px calc(var(--edge) * -1);
-}
-
-.way ol {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 56px);
-}
-
-.rows article {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
-  gap: 0 var(--gap);
-  padding: clamp(20px, 3.4svh, 34px) 0;
-  border-top: 1px solid var(--rule);
-  scroll-margin-top: 70px;
-}
-
-.rows h3 {
-  margin-left: -0.03em;
-  font-size: clamp(1.9rem, 1.2rem + 2vw, 3.6rem);
-  font-weight: 250;
-  letter-spacing: -0.045em;
-  line-height: 1;
-}
-
-.links a {
-  display: block;
-  width: fit-content;
-  margin-bottom: 0.5em;
-  font-weight: 600;
-}
-
-.links small {
-  display: block;
-  max-width: 26em;
-  color: var(--soft);
-}
-
-.go + .go {
-  margin-left: 1.6em;
-}
-
-.talk .me {
-  justify-self: end;
-  max-width: 82%;
-  padding: 0.6em 1.05em;
-  border-radius: 1.4em 1.4em 0.35em;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.talk .ai {
-  max-width: 88%;
-}
-
-.ai b {
-  display: block;
-  font-size: max(14px, 0.86em);
-}
-
-.bar label {
-  font-weight: 600;
-}
-
-.order:nth-child(2) {
-  left: calc(100% * 1.2 / 4.5);
-}
-
-.order:nth-child(3) {
-  left: calc(100% * 2.4 / 4.5);
-}
-
-.order b {
-  padding: 0 6px;
-  background: var(--paper);
-  font-weight: 430;
-}
-
-.order.ok {
-  border: 1.5px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.ok b {
-  background: none;
-  font-weight: 600;
-}
-
-.cap span {
-  position: absolute;
-  bottom: 77px;
-  left: 0;
-  font-weight: 600;
-  white-space: nowrap;
-  translate: calc(var(--cap, 0.6667) * -100%);
-}
-
-.track input {
-  position: absolute;
-  top: 88px;
-  left: -17px;
-  width: calc(100% + 34px);
-  height: 44px;
-  margin: 0;
-  background: none;
-  appearance: none;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-
-.track input::-webkit-slider-runnable-track {
-  height: 44px;
-  background: none;
-}
-
-.track input::-moz-range-track {
-  height: 44px;
-  background: none;
-}
-
-.track input::-webkit-slider-thumb {
-  width: 34px;
-  height: 34px;
-  margin-top: 5px;
-  border: 9px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  appearance: none;
-  cursor: grab;
-}
-
-.track input::-moz-range-thumb {
-  box-sizing: border-box;
-  width: 34px;
-  height: 34px;
-  border: 9px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  cursor: grab;
-}
-
-.track input:focus-visible {
-  outline: none;
-}
-
-.track input:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.track input:focus-visible::-moz-range-thumb {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
-/* The chat arrives line by line. Its place is kept from the start. */
-.talk > * {
-  transition:
-    opacity 0.45s var(--out),
-    translate 0.45s var(--out);
-}
-
-.wait > * {
-  opacity: 0;
-  translate: 0 10px;
-}
-
-.wait > .in {
-  opacity: 1;
-  translate: none;
-}
-
-.flip .words {
-  order: 2;
-}
-
-.steps button {
-  display: block;
-  width: 100%;
-  max-width: 33em;
-  padding: 0.55em 0 0.55em 1.2em;
-  border-left: 2px solid var(--rule);
-  color: var(--soft);
-  transition:
-    border-color 0.3s,
-    color 0.3s;
-}
-
-.steps b,
-.steps span {
-  display: block;
-}
-
-.names [aria-pressed="true"] b,
-.names button:hover b {
-  text-decoration-thickness: 2px;
-}
-
-.steps button:hover {
-  color: var(--ink);
-}
-
-.steps [aria-current] {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.app i {
-  height: 9px;
-  margin-top: 14px;
-  border-radius: 5px;
-  background: var(--rule);
-}
-
-.app .short {
-  width: 62%;
-  margin-top: 9px;
-}
-
-.paid span {
-  padding: 7px 12px;
-  border: 1.5px solid var(--ink);
-  border-radius: 11px;
-  font-size: 15px;
-  font-weight: 600;
-  transition:
-    opacity 0.3s,
-    translate 0.4s var(--out);
-}
-
-.paid span::before {
-  content: "";
-  display: inline-block;
-  width: 11px;
-  height: 6px;
-  margin: 0 9px 4px 0;
-  border: solid currentcolor;
-  border-width: 0 0 2px 2px;
-  rotate: -45deg;
-}
-
-.paid .hide {
-  opacity: 0;
-  translate: 0 10px;
-}
-
-.paid .twice {
-  border-style: dashed;
-}
-
-.cursor svg {
-  width: 24px;
-  height: 24px;
-  fill: var(--ink);
-  stroke: var(--paper);
-  stroke-width: 1.6;
-}
-
-.cursor span {
-  position: absolute;
-  top: 20px;
-  left: 16px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 11px;
-  border: 1.5px solid var(--ink);
-  border-radius: 16px;
-  background: var(--paper);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.cursor img {
-  width: 24px;
-  margin-left: -7px;
-  border-radius: 50%;
-}
-
-.man span {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.me h3 {
-  margin-top: 1.4em;
-}
-
-.words h3 + p {
-  margin-top: 0.35em;
-}
-
-.me .words {
-  max-width: 36em;
-}
-
 [data-item="sendy"] video {
   top: 1.01%;
   left: 2.14%;
   width: 95.72%;
   height: 97.98%;
   border-radius: 15.4% / 7.1%;
+}
+
+.chapter h2 {
+  max-width: 9em;
+  font-size: clamp(2.7rem, 1.4rem + 5.4vw, 8rem);
+}
+
+.chapter p {
+  max-width: 27em;
+  margin-top: 1.4em;
+  font-size: 1.24em;
+}
+
+.way ol {
+  grid-row: 2;
+  grid-column: 1;
+  padding-left: var(--edge);
+}
+
+.way li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 90svh;
+}
+
+.way h3,
+.room h2,
+.words > h3 {
+  margin-left: -0.03em;
+  font-size: clamp(2.3rem, 1.4rem + 3.1vw, 5.4rem);
+  font-weight: 250;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.way p {
+  max-width: 24em;
+  margin-top: 1em;
+  font-size: 1.2em;
+}
+
+.bar label {
+  font-weight: 600;
+}
+
+.bar input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: linear-gradient(var(--rule), var(--rule)) 50% / 100% 1px no-repeat;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.four b,
+.four span {
+  display: block;
+}
+
+.four b {
+  font-size: clamp(1.4rem, 1rem + 1.2vw, 2.5rem);
+  font-weight: 250;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.four span {
+  color: var(--soft);
+}
+
+.asks h2 {
+  font-size: clamp(2.7rem, 1.4rem + 4.4vw, 7rem);
+}
+
+.needs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0.4em var(--gap);
+  align-items: baseline;
+}
+
+.needs h3 {
+  font-size: clamp(1.6rem, 1.1rem + 1.75vw, 3.3rem);
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.needs p {
+  max-width: 29em;
+}
+
+.more p + p {
+  margin-top: 0.7em;
+}
+
+.words h3 + p,
+.words h2 + p {
+  margin-top: 1.1em;
+}
+
+.bar input::-webkit-slider-runnable-track {
+  height: 44px;
+  background: none;
+}
+
+.bar input::-moz-range-track {
+  height: 44px;
+  background: none;
+}
+
+.bar input::-webkit-slider-thumb {
+  width: 34px;
+  height: 34px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  appearance: none;
+  cursor: grab;
+  transition: scale 0.25s var(--out);
+}
+
+.bar input::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  cursor: grab;
+}
+
+.hero .who {
+  grid-area: who;
+}
+
+.hero .act {
+  grid-area: act;
+}
+
+.hand .run {
+  opacity: 1;
+}
+
+.lines .on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s;
 }
 
 .night .desk {
@@ -690,13 +405,106 @@
   outline: 1px solid #adb0b2;
 }
 
-.night .chat img,
-.night .chat video {
-  filter: brightness(0.88);
+.way .chapter {
+  grid-column: 1 / -1;
 }
 
-[data-item="sendy"] {
-  left: 5cqw;
+.view .grain {
+  height: 100%;
+}
+
+.talk .me {
+  justify-self: end;
+  max-width: 86%;
+  padding: 0.6em 1.05em;
+  border-radius: 1.4em 1.4em 0.35em;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.talk .grain {
+  width: 100%;
+  height: clamp(150px, 32svh, 300px);
+}
+
+.gate .grain {
+  height: clamp(340px, 78svh, 800px);
+}
+
+/* The gate stands at 0.55 of 5.7 units to the right of the middle. */
+.gate .keeper {
+  left: calc(50% + 0.0965 * clamp(340px, 78svh, 800px));
+}
+
+.flip .words {
+  order: 2;
+}
+
+.me .grain {
+  width: 100%;
+  height: clamp(340px, 78svh, 760px);
+}
+
+.room .assembly {
+  width: min(100%, 84svh, 940px);
+}
+
+.alive .grain {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: -1;
+  width: 54%;
+  height: clamp(420px, 92svh, 980px);
+  translate: 0 -50%;
+}
+
+/* One comes forward, the others step back. */
+[data-on="sendy"] [data-item="sendy"] {
+  z-index: 4;
+  transform: translate(16cqw, -6cqh) scale(1.2);
+}
+
+[data-on="sendy"] .chat {
+  transform: translate(5cqw, 3.5cqh) scale(0.86);
+}
+
+[data-on="sendy"] .desk,
+[data-on="gasless"] .desk {
+  transform: translateY(-1cqh) scale(0.95);
+}
+
+[data-on="gasless"] .chat {
+  z-index: 4;
+  transform: translate(-14cqw, -6cqh) scale(1.2);
+}
+
+[data-on="gasless"] [data-item="sendy"] {
+  transform: translate(-4cqw, 3.5cqh) scale(0.86);
+}
+
+[data-on="tronergy"] .desk {
+  z-index: 4;
+  transform: translateY(9cqh) scale(1.02);
+}
+
+[data-on="tronergy"] [data-item="sendy"] {
+  transform: translate(-1cqw, 3.5cqh) scale(0.86);
+}
+
+[data-on="tronergy"] .chat {
+  transform: translate(1cqw, 3.5cqh) scale(0.86);
+}
+
+/* The canvas is larger than the pictures, so grains can float around them. */
+.products .grain {
+  margin: -44px calc(var(--edge) * -1) -34px -56px;
+  padding: 44px var(--edge) 34px 56px;
+}
+
+.quiet .item {
+  transition: none !important;
+  animation: none !important;
 }
 
 .night [data-item="sendy"]::after {
@@ -707,72 +515,87 @@
   border-radius: 16.8% / 7.8%;
 }
 
-/* One comes forward, the others step back. */
-[data-on="sendy"] [data-item="sendy"] {
-  z-index: 4;
-  transform: translate(16cqw, -6cqh) scale(1.2);
+.night .chat img,
+.night .chat video {
+  filter: brightness(0.88);
 }
 
-[data-on="sendy"] .chat {
-  filter: blur(2px);
-  transform: translate(5cqw, 3.5cqh) scale(0.86);
+.room .words > p {
+  max-width: 26em;
+  font-size: 1.14em;
 }
 
-[data-on="sendy"] .desk,
-[data-on="gasless"] .desk {
-  filter: blur(2px);
-  transform: translateY(-1cqh) scale(0.95);
+.words .links,
+.words p + .go {
+  margin-top: 0.9em;
 }
 
-[data-on="gasless"] .chat {
-  z-index: 4;
-  transform: translate(-14cqw, -6cqh) scale(1.2);
+.bar input:focus-visible {
+  outline-offset: 0;
 }
 
-[data-on="gasless"] [data-item="sendy"] {
-  filter: blur(2px);
-  transform: translate(-4cqw, 3.5cqh) scale(0.86);
+.names [aria-pressed="true"] b,
+.names button:hover b {
+  text-decoration-thickness: 2px;
 }
 
-[data-on="tronergy"] .desk {
-  z-index: 4;
-  transform: translateY(9cqh) scale(1.02);
+.bar input:active::-webkit-slider-thumb {
+  scale: 1.18;
 }
 
-[data-on="tronergy"] [data-item="sendy"] {
-  filter: blur(2px);
-  transform: translate(-1cqw, 3.5cqh) scale(0.86);
+.me .words h3 + p {
+  margin-top: 0.3em;
 }
 
-[data-on="tronergy"] .chat {
-  filter: blur(2px);
-  transform: translate(1cqw, 3.5cqh) scale(0.86);
+.room .words > .soft {
+  margin-top: 0.4em;
+  font-size: max(14px, 0.86em);
 }
 
-/* The pictures rise from inside their own place, so the words under them can be read from the first moment. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .item {
-    animation: rise 1s var(--out) backwards;
-  }
+.room .phone .grain {
+  height: clamp(420px, 72svh, 800px);
+}
 
-  .js .hand {
-    animation-delay: 0.16s;
-  }
+/* The grains bring the pictures. Where there are none, the pictures stand there from the start. */
+.js:not(.plain) .item {
+  opacity: 0;
+  transition:
+    transform 0.95s var(--out),
+    opacity 0.22s,
+    z-index 0s 0.12s;
+}
 
-  .js .chat {
-    animation-delay: 0.26s;
-  }
+.me .words h3:not(:first-child) {
+  margin: 1.6em 0 0;
+  font-size: 1.14em;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
 
-  @keyframes rise {
-    0% {
-      opacity: 0;
-      scale: 0.94;
-      translate: 0 12px;
-    }
+.js:not(.plain) [data-shown="group"] .item,
+.js:not(.plain) [data-on="sendy"] [data-item="sendy"],
+.js:not(.plain) [data-on="gasless"] [data-item="gasless"],
+.js:not(.plain) [data-on="tronergy"] [data-item="tronergy"] {
+  opacity: 1;
+  transition:
+    transform 0.95s var(--out),
+    opacity 0.45s,
+    z-index 0s 0.12s;
+}
 
-    16% {
-      opacity: 1;
-    }
+/* If the script is very late, nobody waits for it. */
+.js:not(.plain) .grain:not([data-shown]) .item {
+  animation: late 0.4s 4s forwards;
+}
+
+#tronergy {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+@keyframes late {
+  to {
+    opacity: 1;
   }
 }
 
@@ -819,65 +642,115 @@
     height: clamp(228px, 58vw, 520px);
   }
 
-  .two {
+  .chapter {
+    padding: 96px var(--edge) 28px;
+  }
+
+  .way {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .talk {
-    justify-self: start;
+  /* The picture stays under the header, and the words come up below it. */
+  .view {
+    top: 56px;
+    z-index: 1;
+    grid-column: 1;
+    height: 47svh;
+    background: linear-gradient(var(--paper) 88%, transparent);
   }
 
-  .portrait {
-    display: none;
+  .needs {
+    gap: 30px;
+    margin-top: 34px;
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.6em;
+  .four {
+    gap: 0.8em;
+    margin: 1.2em 0 0.8em;
   }
 
-  .links a {
-    margin: 0;
-    padding-block: 9px;
-  }
-
-  .links small {
-    width: 100%;
+  .alive {
+    min-height: 0;
   }
 
   .way ol {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5em;
-    margin-top: 1.5em;
-    padding-left: 104px;
+    grid-column: 1;
+    padding-inline: var(--edge);
   }
 
-  .way canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 88px;
-    height: 100%;
-    margin: 0;
+  .way li {
+    justify-content: flex-start;
+    min-height: 62svh;
+    padding-top: 26px;
   }
 
-  .rows article {
+  .way p {
+    font-size: 1.06em;
+  }
+
+  .chapter p {
+    margin-top: 1em;
+    font-size: 1.06em;
+  }
+
+  .needs > div {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.55em;
-    padding: 18px 0 16px;
   }
 
   .flip .words {
     order: 0;
   }
+
+  .way .chapter {
+    grid-row: 1;
+  }
+
+  .gate .grain {
+    height: 84vw;
+    max-height: 560px;
+  }
+
+  .gate .keeper {
+    left: calc(50% + 0.0965 * min(84vw, 560px));
+  }
+
+  .me .grain {
+    height: 92vw;
+    max-height: 560px;
+  }
+
+  .alive .grain {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 96vw;
+    max-height: 560px;
+    translate: none;
+  }
+
+  .products .grain {
+    margin: -14px calc(var(--edge) * -1) -12px;
+    padding: 14px var(--edge) 12px;
+  }
+
+  .room .words > p {
+    font-size: 1em;
+  }
+
+  .room .phone .grain {
+    height: min(136vw, 70svh);
+  }
+
+  .room,
+  #tronergy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    min-height: 0;
+    padding-block: 56px;
+  }
 }
 
 @media (width <= 560px) {
-  .two {
-    gap: 22px;
-  }
-
   .hand {
     height: 79cqh;
   }
@@ -886,87 +759,8 @@
     right: 9cqw;
   }
 
-  .gist {
-    margin-top: 0.8em;
-    font-size: 1em;
-  }
-
-  .rows {
-    margin-top: 18px;
-  }
-
-  .steps {
-    margin: 14px 0;
-  }
-
-  .scene {
-    height: 300px;
-  }
-
-  .app {
-    width: 184px;
-    height: 286px;
-    padding: 34px 13px 11px;
-    border-radius: 32px;
-  }
-
-  .pic {
-    height: 40px;
-  }
-
-  .paid {
-    gap: 6px;
-  }
-
-  .pay {
-    padding: 8px;
-  }
-
-  .note {
-    top: 166px;
-    right: 0;
-    left: auto;
-    width: 74px;
-  }
-
-  .steps button {
-    padding-block: 0.38em;
-    line-height: 1.4;
-  }
-
-  .app i {
-    height: 7px;
-    margin-top: 10px;
-  }
-
-  .app .short {
-    margin-top: 7px;
-  }
-
-  .paid span {
-    padding: 4px 11px;
-  }
-
   [data-item="sendy"] {
     left: 9cqw;
-  }
-
-  /* The picture stands above its four steps. */
-  #checks {
-    gap: 0;
-  }
-
-  #checks .words {
-    display: contents;
-  }
-
-  #checks h2 {
-    order: -2;
-  }
-
-  #checks .scene {
-    order: -1;
-    margin-top: 18px;
   }
 }
 
@@ -1001,8 +795,12 @@
 }
 
 @media (forced-colors: active) {
-  .order.ok,
-  .pay {
-    border: 1px solid ButtonText;
+  /* Without movement the four steps stand close together, and the picture beside them changes only from step to step. */
+  .way li {
+    min-height: 70svh;
+  }
+
+  .js .item {
+    opacity: 1 !important;
   }
 }

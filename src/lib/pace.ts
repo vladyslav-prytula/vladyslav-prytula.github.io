@@ -1,14 +1,14 @@
 /** Decides whether things may move on this computer. */
-const calm = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+const strong = matchMedia('(forced-colors: active)');
 let slow = false;
 let frames = 0;
 let spent = 0;
 const waiting: (() => void)[] = [];
 
-/** True when the visitor asked for less motion or strong contrast, or the computer can't keep up. Then only finished pictures are shown. */
-export const still = () => slow || calm.matches;
+/** True when the visitor uses strong contrast, or the computer can't keep up. Then only finished pictures are shown. */
+export const still = () => slow || strong.matches;
 export const onStill = (run: () => void) => { waiting.push(run); };
-calm.addEventListener('change', () => { if (calm.matches) for (const run of waiting) run(); });
+strong.addEventListener('change', () => { if (strong.matches) for (const run of waiting) run(); });
 
 /** Looks at the first 20 frames. More than 40 ms each on average is too slow. */
 export function measure(ms: number) {

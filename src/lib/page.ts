@@ -1,5 +1,5 @@
 /** What every page needs: the button in the header, and day and night. */
-import { calm } from './strands';
+export {};
 
 const root = document.documentElement;
 
@@ -26,7 +26,7 @@ const turn = () => {
 };
 name();
 tone.addEventListener('click', () => {
-  if (calm.matches || !document.startViewTransition) { turn(); return; }
+  if (!document.startViewTransition) { turn(); return; }
   // The new colours open in a circle that starts at the button.
   const { left, top, width, height } = tone.getBoundingClientRect();
   const [x, y] = [left + width / 2, top + height / 2];

@@ -14,11 +14,11 @@ My site: how a project with me goes, three live payment products, and how I chec
 
 ## How it is made
 
-It's a static [Astro](https://astro.build/) site without a UI framework. The home page has no WebGL and loads about 12 kB of its own script. The figures and drawings on the inner pages are made of small grains.
+It's a static [Astro](https://astro.build/) site without a UI framework. The figures and drawings are made of small grains. They need no library.
 
-- The line on the home page draws itself as you scroll down, and lines run into the button at the end of each page. Both are ordinary 2D canvases. See [`src/lib/strands.ts`](src/lib/strands.ts) and [`src/lib/home/way.ts`](src/lib/home/way.ts).
-- Each grain figure is an ordinary box in the page, so the browser scrolls it together with the words. It gathers by the clock, not by the scroll position. A jump from the menu lands on a finished picture. See [`src/lib/grain.ts`](src/lib/grain.ts).
-- One hidden WebGL canvas draws all the big figures and copies each one into its own place. The shapes are counted in a worker, so they don't hold up scrolling. The worker also finds out if the computer has a graphics chip. Drawing ends when a figure has come to rest. A slow computer, or a visitor who asked for less motion, gets the finished pictures at once.
+- On the home page the grains follow the scroll: an idea becomes one screen, then an app, then the launch. See [`src/lib/home/way.ts`](src/lib/home/way.ts). On the other pages lines run into the button at the end. They are an ordinary 2D canvas, see [`src/lib/strands.ts`](src/lib/strands.ts).
+- Each grain figure is an ordinary box in the page, so the browser scrolls it together with the words. It gathers by the clock. A jump from the menu lands on a finished picture. See [`src/lib/grain.ts`](src/lib/grain.ts).
+- One hidden WebGL canvas draws all the big figures and copies each one into its own place. The shapes are counted in a worker, so they don't hold up scrolling. The worker also finds out if the computer has a graphics chip. Drawing ends when a figure has come to rest. A slow computer, or a visitor who uses strong contrast, gets the finished pictures at once. The setting for less motion doesn't change the page.
 - The explaining drawings are lines, boxes and dots with real text on top. See [`src/lib/draw.ts`](src/lib/draw.ts) and [`src/lib/scenes.ts`](src/lib/scenes.ts).
 - The words and product pictures are plain HTML, so the page still reads without JavaScript or WebGL.
 - The page allows only its own files (Content Security Policy with Trusted Types).

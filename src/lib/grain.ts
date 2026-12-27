@@ -6,9 +6,9 @@ import workerUrl from './shapes.worker.ts?worker&url';
 /**
  * Draws every grain figure on the page.
  *
- * Each figure is an ordinary box in the page, so the browser scrolls it together with the words. Nothing here reads the
- * scroll position. A figure gathers once, by the clock, when it comes near the window. A menu jump therefore never plays
- * the figures it passes, and a scroll can stop or turn at any moment without leaving a half-made picture behind.
+ * Each figure is an ordinary box in the page, so the browser scrolls it together with the words. A figure gathers once,
+ * by the clock, when it comes near the window. A menu jump therefore never plays the figures it passes. Only a figure
+ * with stops follows the scroll: `follow` tells it between which two of its forms it stands, and it goes there softly.
  *
  * Drawing ends when a figure has gathered and come to rest. A slow computer, one without a graphics chip, or a visitor
  * who asked for less motion gets the finished pictures at once.
@@ -23,7 +23,11 @@ const small = matchMedia('(pointer: coarse)').matches || innerWidth < 800 || (na
 /** How many grains a figure has. The flat picture for computers without WebGL needs fewer. */
 let count = small ? 90_000 : 210_000;
 const damp = (from: number, to: number, speed: number, dt: number) => to + (from - to) * Math.exp(-speed * dt);
-const kinds: Record<string, number> = { body: 0, sea: 1, loose: 3 };
+const kinds: Record<string, number> = { body: 0, sea: 1, loose: 3, stream: 4 };
+/** Forms that move by themselves. They come to rest when nobody has moved for a while. */
+const living = new Set(['body', 'stream']);
+/** Pictures that are put together from several parts of the page. A script says how, because only the page knows the places. */
+type Compose = (form: string, night: boolean) => Promise<ImageBitmap>;
 
 const canvas = document.createElement('canvas');
 let gl: WebGLRenderingContext | null = null;
@@ -48,6 +52,8 @@ const spots = new Map<string, WebGLUniformLocation | null>();
 function store(key: string, data: Float32Array) {
   shapes.set(key, data);
   if (!gl || gl.isContextLost()) return;
+  const old = buffers.get(key);
+  if (old) gl.deleteBuffer(old);
   const buffer = gl.createBuffer()!;
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
@@ -122,6 +128,8 @@ const readInk = () => {
 
 let pointer: [number, number] | undefined;
 let push = [0, 0];
+/** How fast the page moves. Loose grains stay behind a little. */
+let wind = 0;
 
 class Figure {
   view: HTMLCanvasElement;
@@ -140,17 +148,26 @@ class Figure {
   life = 0;
   /** What the flat picture shows. */
   done = '';
+  /** The forms that follow the scroll, where the scroll is between them, and where the grains are. */
+  readonly stops: string[];
+  want = 0;
+  at = 0;
+  compose?: Compose;
 
   readonly span: number;
+  /** How wide the loose forms are. In a narrower box they become smaller, so nothing is cut. */
+  readonly wide: number;
 
   constructor(readonly box: HTMLElement) {
     this.span = Number(box.dataset.span) || 5;
+    this.wide = Number(box.dataset.wide) || 0;
     this.view = box.querySelector('canvas')!;
     this.ctx = this.view.getContext('2d')!;
     this.sharps = [...box.querySelectorAll<HTMLElement>('[data-sharp]')];
     this.goal = this.to = box.dataset.grain!;
+    this.stops = box.dataset.stops?.split(' ') ?? [];
   }
-  key(form: string) { return night && this.sharp(form)?.dataset.bright !== undefined ? `${form}-night` : form; }
+  key(form: string) { return night && (this.compose || this.sharp(form)?.dataset.bright !== undefined) ? `${form}-night` : form; }
   sharp(form: string) { return this.sharps.find((s) => s.dataset.sharp === form); }
   ready(form: string) { return shapes.has('seed') && shapes.has('sphere') && (form in kinds || shapes.has(this.key(form))); }
 
@@ -165,10 +182,18 @@ class Figure {
   async load(form: string) {
     const sharp = this.sharp(form);
     if (sharp && (!gl || still())) { await this.picture(form); return; }
-    if (!gl) return ask({ key: form, form });
+    if (!gl) { const plain = form === 'stream' ? 'gate' : form; return ask({ key: plain, form: plain }); }
     ask({ key: 'seed', form: 'seed' });
     const sphere = ask({ key: 'sphere', form: 'sphere' });
+    if (form === 'stream') return waiting.get('seed');
     if (form in kinds) return sphere;
+    if (this.compose) {
+      const key = this.key(form);
+      if (waiting.has(key)) return waiting.get(key);
+      const bright = key !== form;
+      const image = await this.compose(form, bright);
+      return ask({ key, form, image, tall: this.span, bright, halo: true });
+    }
     if (!sharp) return ask({ key: form, form });
     const key = this.key(form);
     if (waiting.has(key)) return waiting.get(key);
@@ -181,7 +206,9 @@ class Figure {
   }
   /** The finished picture without any movement. */
   async rest() {
+    if (this.stops.length) this.goal = this.stops[Math.round(this.want)];
     const goal = this.goal;
+    if (this.compose) { this.present(goal); return; }
     await this.load(goal);
     if (goal !== this.goal) return;
     this.from = this.to = goal;
@@ -194,12 +221,12 @@ class Figure {
   /** For computers without WebGL: the same grains, drawn once with ordinary squares. */
   async flat(form: string) {
     this.resize();
-    const shape = shapes.get(form);
+    const shape = shapes.get(form in kinds && form === 'stream' ? 'gate' : form);
     const [w, h] = [this.view.width, this.view.height];
     const now = `${form} ${night} ${w} ${h}`;
     if (!shape || !w || this.done === now) return;
     this.done = now;
-    const unit = h / this.span;
+    const unit = (h / this.span) * Math.min(1, ((w / h) * this.span) / (this.wide || 1e-9));
     const size = Math.min(devicePixelRatio, 2);
     this.ctx.clearRect(0, 0, w, h);
     this.ctx.fillStyle = `rgb(${ink.map((v) => Math.round(v * 255)).join()})`;
@@ -221,8 +248,21 @@ class Figure {
   /** True while there is something to move. */
   get busy() {
     if (!built || !this.seen || !this.ready(this.to)) return false;
+    if (this.following) return Math.abs(this.want - this.at) > 0.001 || this.life > 0;
     if (this.to !== this.goal || this.mix < 1) return true;
     return !this.sharp(this.to) && this.life > 0;
+  }
+  /** The first form has gathered, and all others are ready. From now on the scroll moves the grains. */
+  get following() { return this.stops.length > 0 && this.from !== 'loose' && this.stops.every((stop) => this.ready(stop)); }
+  follow(dt: number) {
+    this.at = damp(this.at, this.want, 6, dt);
+    if (Math.abs(this.want - this.at) < 0.001) this.at = this.want;
+    const last = this.stops.length - 2;
+    const k = Math.max(0, Math.min(last, Math.floor(this.at)));
+    [this.from, this.to] = [this.stops[k], this.stops[k + 1]];
+    // Around each stop the form holds still, so there is time to read.
+    this.mix = Math.max(0, Math.min(1, (this.at - k - 0.18) / 0.64));
+    this.goal = this.mix > 0.5 ? this.to : this.from;
   }
   /** Time moves the crossing. A new goal in the middle turns it round or hurries it on, so nothing ever jumps. */
   step(dt: number) {
@@ -240,6 +280,7 @@ class Figure {
   present(shown: string) {
     // The grains leave when the picture is there, so its edge stays clean.
     this.box.classList.toggle('settled', !!this.sharp(shown));
+    if (this.box.dataset.shown !== shown) this.box.dataset.shown = shown;
     for (const sharp of this.sharps) {
       const on = sharp.dataset.sharp === shown;
       if (sharp.classList.contains('on') === on) continue;
@@ -254,8 +295,15 @@ class Figure {
     }
   }
   draw(dt: number) {
-    if (this.mix < 1 || this.to !== this.goal) this.life = 6;
-    this.step(dt);
+    if (this.following) {
+      if (Math.abs(this.want - this.at) > 0.001) this.life = 4;
+      this.follow(dt);
+    } else {
+      if (this.mix < 1 || this.to !== this.goal) this.life = Math.max(this.life, living.has(this.goal) ? 14 : 6);
+      this.step(dt);
+      // The first form of a figure with stops waits as if it had just arrived there.
+      if (this.stops.length && this.mix === 1 && this.from === 'loose') { this.from = this.to; this.at = 0; }
+    }
     this.time += dt * Math.min(1, this.life / 2); // Slower and slower, so the stop is never seen.
     this.life = Math.max(0, this.life - dt);
     const shown = this.mix === 1 ? this.to : this.mix === 0 ? this.from : '';
@@ -272,7 +320,7 @@ class Figure {
       this.near = this.near.map((v, k) => (v === 9 ? at[k] : damp(v, at[k], 14, dt)));
       this.tilt = this.tilt.map((v, k) => damp(v, Math.max(-1, Math.min(1, at[k])), 2.5, dt));
     }
-    const flat = (form: string) => Number(form === 'sea' || !!this.sharp(form));
+    const flat = (form: string) => Number(form === 'sea' || !!this.compose || !!this.sharp(form));
     const turning = 1 - (flat(this.from) * (1 - this.mix) + flat(this.to) * this.mix);
     const [ax, ay] = [-this.tilt[1] * 0.1 * turning, this.tilt[0] * 0.16 * turning];
     const [sx, cx, sy, cy] = [Math.sin(ax), Math.cos(ax), Math.sin(ay), Math.cos(ay)];
@@ -284,12 +332,16 @@ class Figure {
     bind('position', 'sphere');
     bind('aFrom', this.key(this.from));
     bind('aTo', this.key(this.to));
+    const room = Math.min(1, ((w / h) * this.span) / (this.wide || 1e-9));
+    const fit = (form: string) => (this.compose || this.sharp(form) ? 1 : room);
+    const scale = fit(this.from === 'loose' ? this.to : this.from) * (1 - this.mix) + fit(this.to) * this.mix;
     const dpr = Math.min(devicePixelRatio, 2);
     const one = { uFrom: kinds[this.from] ?? 2, uTo: kinds[this.to] ?? 2, uMix: this.mix, uTime: this.time, uAspect: w / h, uFocal: focal,
-      uNight: Number(night), uScale: tall / this.span, uSize: dpr * Math.max(1, Math.min(1.75, rect.height / 640)) };
+      uNight: Number(night), uScale: (tall / this.span) * scale, uSize: dpr * Math.max(1, Math.min(1.75, rect.height / 640)) };
     for (const [name, value] of Object.entries(one)) gl.uniform1f(spot(name), value);
     gl.uniform2fv(spot('uPointer'), this.near);
     gl.uniform2fv(spot('uPush'), push);
+    gl.uniform1f(spot('uWind'), this.sharp(this.goal) || this.compose ? 0 : wind);
     gl.uniform3f(spot('uShift'), 0, 0, 0);
     gl.uniform3fv(spot('uInk'), ink);
     gl.uniformMatrix3fv(spot('uTurn'), false, [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]);
@@ -300,6 +352,7 @@ class Figure {
 }
 
 const figures = new Map<Element, Figure>();
+for (const box of document.querySelectorAll<HTMLElement>('[data-grain]')) figures.set(box, new Figure(box));
 let frame = 0;
 let last = 0;
 function tick(now: number) {
@@ -307,6 +360,7 @@ function tick(now: number) {
   last = now;
   const dt = Math.min(0.2, passed / 1000);
   push = push.map((v) => damp(v, 0, 3.4, dt));
+  wind = damp(wind, 0, 5, dt);
   for (const figure of figures.values()) if (figure.busy) figure.draw(dt);
   frame = 0;
   measure(passed);
@@ -317,14 +371,13 @@ const off = (figure: Figure) => (error: unknown) => { console.warn('Figure is of
 /** Brings the shape and then either lets the grains gather or shows the finished picture. */
 const prepare = (figure: Figure) => {
   if (!gl || still()) return figure.rest().catch(off(figure));
+  for (const stop of figure.stops) figure.load(stop).then(wake).catch(off(figure));
   return figure.load(figure.goal).then(wake).catch(off(figure));
 };
 
 export async function start() {
-  const boxes = document.querySelectorAll<HTMLElement>('[data-grain]');
-  if (!boxes.length) return;
+  if (!figures.size) return;
   readInk();
-  for (const box of boxes) figures.set(box, new Figure(box));
   await idle();
   // A computer that would count every grain without a graphics chip gets the finished pictures.
   if (await able() !== false) gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
@@ -336,6 +389,10 @@ export async function start() {
   } else {
     count = 40_000;
   }
+  // The style sheet shows pictures at once where no grains will bring them.
+  const plain = () => { root.classList.toggle('plain', !gl || still()); };
+  plain();
+  onStill(plain);
   onStill(() => {
     for (const figure of figures.values()) if (figure.seen) figure.rest().catch(off(figure));
   });
@@ -356,7 +413,7 @@ export async function start() {
       if (!isIntersecting) { if (gl && !still()) figure.present(''); continue; }
       if (!gl || still()) { prepare(figure); continue; }
       figure.resize();
-      figure.life = Math.max(figure.life, 3);
+      figure.life = Math.max(figure.life, living.has(figure.goal) ? 14 : 3);
       if (figure.mix === 1 && figure.to === figure.goal && figure.sharp(figure.goal)) figure.present(figure.goal);
       wake();
     }
@@ -379,9 +436,47 @@ export async function start() {
       if (length > 0.34) push = push.map((v) => (v / length) * 0.34);
     }
     pointer = next;
-    for (const figure of figures.values()) if (figure.seen && !figure.sharp(figure.goal) && figure.box.matches(':hover')) { figure.life = Math.max(figure.life, 3); wake(); }
+    for (const figure of figures.values()) if (figure.seen && !figure.sharp(figure.goal) && figure.box.matches(':hover')) { figure.life = Math.max(figure.life, living.has(figure.goal) ? 10 : 3); wake(); }
+  }, { passive: true });
+  let top = scrollY;
+  addEventListener('scroll', () => {
+    if (still()) return;
+    wind = Math.max(-0.12, Math.min(0.12, wind + ((scrollY - top) / innerHeight) * 0.4));
+    top = scrollY;
+    for (const figure of figures.values()) if (figure.seen && figure.life > 0 && !figure.sharp(figure.goal)) figure.life = Math.max(figure.life, 2);
+    wake();
   }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake(); });
+}
+
+/** Asks a figure to become another of its forms. */
+export function show(box: Element, form: string) {
+  const figure = figures.get(box);
+  if (!figure || figure.goal === form) return;
+  figure.goal = form;
+  if (!gl || still()) { if (figure.seen) figure.rest().catch(off(figure)); return; }
+  figure.load(form).then(wake).catch(() => { figure.goal = figure.to; });
+}
+/** Brings a form that may be asked for next. */
+export const bring = (box: Element, form: string) => { if (gl && !still()) figures.get(box)?.load(form).catch(() => {}); };
+/** Tells a figure with stops where the scroll is: 0 is its first form, 1 the second. */
+export function follow(box: Element, to: number) {
+  const figure = figures.get(box);
+  if (!figure || figure.want === to) return;
+  const before = Math.round(figure.want);
+  figure.want = to;
+  if (!figure.seen) { if (!gl || !still()) figure.at = to; return; }
+  if (gl && !still()) wake(); else if (Math.round(to) !== before) figure.rest().catch(off(figure));
+}
+/** A figure whose pictures come from several parts of the page. `again` forgets them after a new size. */
+export function compose(box: Element, how: Compose) {
+  const figure = figures.get(box);
+  if (!figure) return () => {};
+  figure.compose = how;
+  return () => {
+    for (const form of [...waiting.keys()]) if (form.startsWith('group')) { waiting.delete(form); }
+    if (gl && !still()) figure.load(figure.goal).then(() => { figure.life = Math.max(figure.life, 0.5); wake(); }).catch(off(figure));
+  };
 }
 
 export function setNight(to: boolean) {

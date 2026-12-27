@@ -7,7 +7,6 @@ export const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const bell = () => rand() + rand() + rand() + rand() - 2;
 export const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
-export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 export const ink = () => getComputedStyle(root).color;
 export const dots = () => Math.min(devicePixelRatio, 2);
 export const pause = (ms: number) => new Promise<void>((done) => { setTimeout(done, ms); });
