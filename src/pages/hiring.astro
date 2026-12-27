@@ -49,10 +49,11 @@ const steps: [string][] = [
     ['Available from', available],
     ['Looking for', 'A full-time job first. A contract or one project is fine too.'],
     ['Experience', 'XPAID, August 2024 to December 2026'],
-    ['Worked on', 'Payments and fintech, an iOS app, a Telegram Mini App, and a paid web service'],
+    ['Worked on', 'Payments and fintech, crypto wallets, an iOS app, a Telegram Mini App, and a paid web service'],
     ['Location', 'Bratislava, Slovakia (CET), or remote'],
     ['Mobile and web', 'React Native, Expo, React, Next.js, and Telegram Mini Apps.', { text: 'My React Native work', href: '/react-native-developer/' }],
-    ['Server', 'TypeScript, Node.js, NestJS, and PostgreSQL'],
+    ['Server', 'TypeScript, Node.js, NestJS, PostgreSQL, and Temporal'],
+    ['Crypto', 'Wallets and payments in digital dollars. TRON is the network I know best.'],
     ['AI tools', 'Claude Code, Codex, and MCP, a standard that connects AI assistants to other software'],
     ['Languages', 'English (B1), Ukrainian and Russian (both native)'],
   ]} />
@@ -69,6 +70,13 @@ const steps: [string][] = [
     <h2>At XPAID from August 2024 to December 2026</h2>
     <Three />
   </section>
+
+  <Part heading="What I know about moving money" id="payments">
+    <p>At XPAID, I also designed and built most of a payment platform, with a small team. It exchanged a local currency for digital dollars. It was a beta and wasn’t released.</p>
+    <p>One exchange goes through several companies, and any step can fail. So every payment there runs as a workflow in Temporal, a tool that remembers where a payment stopped. If a step fails, the finished ones are undone. If the money has already left, a person decides what happens next.</p>
+    <p>For the bookkeeping, we took Blnk, a ready open source ledger. It writes every movement of money twice, so the totals can be checked. That’s how I like to start: I look for something well tested, try it in a small experiment, and build on it.</p>
+    <p>I also build crypto wallets. TRON is the network I know best: how a transfer works, what it costs, and how to check that it arrived. I’ve done much less with Ethereum.</p>
+  </Part>
 
   <section class="part columns">
     <h2>What you can check today</h2>
