@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.2 (December 2026)
+
+- New CV: the connection of AI assistants to Tronergy, how AI agents test an app, and one line for every link
+
 ## 3.0.1 (December 2026)
 
 - Hiring: the numbers from the test of the library say what they mean, and what happened to the other 24
