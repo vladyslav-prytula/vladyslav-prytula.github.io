@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.3 (December 2026)
+
+- Sendy: the tools behind the app, what happens when money changes networks, and the service that reads all three
+- New CV with the same facts
+
 ## 3.0.2 (December 2026)
 
 - New CV: the connection of AI assistants to Tronergy, how AI agents test an app, and one line for every link
