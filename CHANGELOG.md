@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.1 (December 2026)
+
+- CV page: my email stands next to the call and the CV
+- Clearer words for the MCP server and for the mistake an agent finds
+
 ## 3.2.0 (December 2026)
 
 - CV page: the job comes first, and three things anyone can check stand next to it

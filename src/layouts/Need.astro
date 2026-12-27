@@ -26,7 +26,7 @@ const { id, tab, crumb, title, description, questions, asksTitle = 'Before we st
             {cv && <a class="go" href={links.cv} download>Download my CV</a>}
             <Free />
           </div>
-          {!cv && <p class="soft">Or write to me: <Mail /></p>}
+          <p class="soft">Or write to me: <Mail empty={cv} /></p>
         </div>
         <slot name="proof" />
       </div>
